@@ -1,0 +1,38 @@
+name: Python project tests
+
+on:
+  push:
+    paths:
+      - '.github/workflows/python-tests.yml'
+      - 'sequence-analysis-toolkit/**'
+      - 'variant-calling-analysis/**'
+      - 'rna-seq-expression-analysis/**'
+      - 'phylogenetic-tree-builder/**'
+      - 'ml-genomics-classifier/**'
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - sequence-analysis-toolkit
+          - variant-calling-analysis
+          - rna-seq-expression-analysis
+          - phylogenetic-tree-builder
+          - ml-genomics-classifier
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: python -m pip install -r '${{ matrix.project }}/requirements.txt'
+      - name: Run unit tests
+        run: cd '${{ matrix.project }}' && python -m pytest -q tests/
