@@ -1,7 +1,9 @@
-This directory publishes a genuine research-code component from the supplied CellScope ML v1.0 archive:
+## CellScope ML — feature-selection example
 
-- [`feature_selection.py`](feature_selection.py) — original fold-local variance filtering and ANOVA gene selection, designed to avoid feature-selection leakage in train/test evaluation.
-- [`test_feature_selection.py`](test_feature_selection.py) — small additional smoke tests for this published subset.
+A small example of the feature-selection code used in the CellScope ML project:
+
+- [`feature_selection.py`](feature_selection.py) — fold-local variance filtering and ANOVA gene selection to avoid information leakage during evaluation.
+- [`test_feature_selection.py`](test_feature_selection.py) — focused tests for the feature-selection module.
 
 Run locally:
 
@@ -11,8 +13,8 @@ cd cellscope-ml
 python -m pytest -q test_feature_selection.py
 ```
 
-The complete v1.0 project, containing Streamlit, command-line tools, classifiers, donor-aware evaluation, data validation and a larger test suite, **is not yet published in this directory**. Do not interpret this isolated module as a runnable full application or an externally validated classifier.
+The full project, including the Streamlit app, CLI, donor-aware evaluation and test suite, is maintained in [cellscope-ml](https://github.com/Daniello333/cellscope-ml). This folder is a stand-alone method example.
 
-**Further reading:** [CellScope research case study](https://github.com/Daniello333/Daniello333/blob/main/projects/cellscope-ml.md).
+**Related:** [CellScope project overview](https://github.com/Daniello333/Daniello333/blob/main/projects/cellscope-ml.md).
 
 **Author:** Daniel Drabik
