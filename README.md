@@ -1,5 +1,7 @@
 # Bioinformatics in Python
 
+[![Python project tests](https://github.com/Daniello333/BioinformaticsProject/actions/workflows/python-tests.yml/badge.svg)](https://github.com/Daniello333/BioinformaticsProject/actions/workflows/python-tests.yml)
+
 Five small projects exploring core algorithms in sequence analysis, variant interpretation, RNA-seq statistics, phylogenetics and machine learning. Each folder contains sample data, a runnable demo and unit tests.
 
 ## Projects
