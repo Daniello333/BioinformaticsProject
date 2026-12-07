@@ -1,47 +1,35 @@
-# Bioinformatics Project
+# Bioinformatics in Python
 
-Five self-contained bioinformatics projects, each in its own folder with its
-own `requirements.txt`, sample data, a `demo.py` you can run end-to-end, and
-pytest unit tests. Every project generates or embeds its own sample data, so
-nothing requires downloading external datasets.
+Five small projects exploring core algorithms in sequence analysis, variant interpretation, RNA-seq statistics, phylogenetics and machine learning. Each folder contains sample data, a runnable demo and unit tests.
 
 ## Projects
 
-| Folder | What it does |
-|---|---|
-| [`sequence-analysis-toolkit/`](sequence-analysis-toolkit/) | FASTA I/O, GC content, transcription/translation, ORF finding, and pairwise alignment (Needleman-Wunsch & Smith-Waterman) implemented from scratch |
-| [`variant-calling-analysis/`](variant-calling-analysis/) | VCF parsing, variant classification (SNP/insertion/deletion), quality filtering, and Ti/Tv summary statistics |
-| [`rna-seq-expression-analysis/`](rna-seq-expression-analysis/) | RNA-seq differential expression pipeline: CPM normalization, per-gene Welch's t-test, Benjamini-Hochberg FDR correction, volcano plots |
-| [`phylogenetic-tree-builder/`](phylogenetic-tree-builder/) | Distance-based phylogenetics: p-distance/Jukes-Cantor, UPGMA and Neighbor-Joining tree construction, Newick output, dendrogram rendering |
-| [`ml-genomics-classifier/`](ml-genomics-classifier/) | Polygenic risk prediction from SNP genotypes using logistic regression and random forests, with causal-SNP recovery evaluation |
+| Project | Topics |
+| --- | --- |
+| [`sequence-analysis-toolkit`](sequence-analysis-toolkit/) | FASTA parsing, GC content, ORFs and pairwise sequence alignment |
+| [`variant-calling-analysis`](variant-calling-analysis/) | VCF parsing, variant classification and Ti/Tv statistics |
+| [`rna-seq-expression-analysis`](rna-seq-expression-analysis/) | CPM normalization, differential-expression testing, FDR correction and volcano plots |
+| [`phylogenetic-tree-builder`](phylogenetic-tree-builder/) | Sequence distances, UPGMA, Neighbor-Joining and Newick output |
+| [`ml-genomics-classifier`](ml-genomics-classifier/) | Genotype simulations, logistic regression, random forests and feature importance |
 
-Each project's README has more detail on its contents, usage, and design notes.
+## Run a demo
 
-## Running a project
+Use Python 3.10+ and install the dependencies listed in the chosen project folder:
 
-```bash
-cd <project-folder>
-pip install -r requirements.txt
+~~~bash
+cd sequence-analysis-toolkit
+python -m pip install -r requirements.txt
 python demo.py
-pytest tests/
-```
+python -m pytest -q tests/
+~~~
 
-## Requirements
+Each project provides its own `README.md` and `requirements.txt`; switch directories to try a different example. Included datasets are small synthetic or illustrative inputs, not evidence of performance on clinical or population data.
 
-Python 3.10+. Dependencies vary per project (see each `requirements.txt`);
-the sequence and variant-calling toolkits are dependency-free aside from
-`pytest`, while the RNA-seq, phylogenetics, and ML projects use
-numpy/pandas/scipy/scikit-learn/matplotlib.
+## Larger research projects
 
-## Selected research modules (2026)
+The [`cellscope-ml/`](cellscope-ml/) and [`prm-targeted-proteomics/`](prm-targeted-proteomics/) directories contain individual method examples retained alongside these exercises. The full projects live in separate repositories:
 
-The following directories contain **selected, inspectable source modules** from larger research projects. They are **not full application/pipeline releases**; each directory explains precisely what is and is not included.
+- **[CellScope ML](https://github.com/Daniello333/cellscope-ml):** scRNA-seq annotation, Streamlit application and Python tests.
+- **[PRM Targeted Proteomics](https://github.com/Daniello333/prm-targeted-proteomics):** five-stage R workflow and selected mass-spectrometry analysis outputs.
 
-The standalone maintained copies are now in **[cellscope-ml](https://github.com/Daniello333/cellscope-ml)** and **[prm-targeted-proteomics](https://github.com/Daniello333/prm-targeted-proteomics)**. The directories below remain as historical copies; use the dedicated repositories for tests and project documentation.
-
-| Directory | Available code | Context |
-| --- | --- | --- |
-| [`cellscope-ml/`](cellscope-ml/) | Fold-local ANOVA gene selection and focused Python tests | scRNA-seq annotation studio and donor-aware ML evaluation |
-| [`prm-targeted-proteomics/`](prm-targeted-proteomics/) | R implementations of in-silico proteolytic digestion, precursor m/z with CAM-C, and iRT transfer, plus checks | MSc research on targeted PRM experiment planning |
-
-For full research narratives and validated exported results, see the [GitHub profile](https://github.com/Daniello333).
+**Author:** Daniel Drabik
