@@ -1,5 +1,3 @@
-# CellScope ML v1.0 — selected source code
-
 **Status: selected source module, not the complete CellScope Studio application.**
 
 This directory publishes a genuine research-code component from the supplied CellScope ML v1.0 archive:
