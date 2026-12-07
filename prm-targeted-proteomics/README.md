@@ -1,21 +1,19 @@
-# Targeted proteomics PRM planning — selected code
+# PRM Targeted Proteomics — method examples
 
-**Status: representative research functions, not the full five-stage thesis pipeline.**
-
-This directory contains selected methods from the submitted five-script R project:
+This folder contains two stand-alone files with functions used in peptide and precursor planning:
 
 - [`selected_prm_methods.R`](selected_prm_methods.R) — peptide mass with fixed cysteine carbamidomethylation, precursor charge-state m/z, trypsin/Lys-C digestion (as implemented in the thesis), and gradient-to-gradient iRT transfer.
-- [`test_selected_prm_methods.R`](test_selected_prm_methods.R) — basic checks for the stand-alone excerpt.
+- [`test_selected_prm_methods.R`](test_selected_prm_methods.R) — basic checks for these functions.
 
 ```bash
 cd prm-targeted-proteomics
 Rscript test_selected_prm_methods.R
 ```
 
-**Full experimental workflow is not yet hosted here.** The source archive contains five substantive R analysis stages (FASTA processing; DIA-NN evidence; precursor list assembly; retention crowding; iRT-based extensions), and result summaries. Its original data and DIA-NN reports are external and are required for a full rerun.
+The [PRM Targeted Proteomics repository](https://github.com/Daniello333/prm-targeted-proteomics) contains all five R analysis scripts, results summaries and input documentation. The original experimental data and DIA-NN reports are external and required for a full rerun.
 
-The thesis candidate lists covered **596 / 741** panel proteins at baseline and **609 / 741** after adding eligible 60-minute evidence. The reported 30-minute RT transfer MAE is approximately **0.333 minutes**. These are exported research results, not rederived by the stand-alone excerpt.
+The thesis candidate lists covered **596 / 741** panel proteins at baseline and **609 / 741** after adding eligible 60-minute evidence. The reported 30-minute RT transfer MAE is approximately **0.333 minutes**. These figures are taken from the thesis analysis, not recalculated by the method examples in this folder.
 
-**Further reading:** [PRM research case study](https://github.com/Daniello333/Daniello333/blob/main/projects/prm-proteomics.md).
+**Related:** [PRM research summary](https://github.com/Daniello333/Daniello333/blob/main/projects/prm-proteomics.md).
 
 **Author:** Daniel Drabik · Jagiellonian University
