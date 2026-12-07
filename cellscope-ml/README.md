@@ -1,5 +1,3 @@
-**Status: selected source module, not the complete CellScope Studio application.**
-
 This directory publishes a genuine research-code component from the supplied CellScope ML v1.0 archive:
 
 - [`feature_selection.py`](feature_selection.py) — original fold-local variance filtering and ANOVA gene selection, designed to avoid feature-selection leakage in train/test evaluation.
